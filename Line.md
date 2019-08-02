@@ -6,4 +6,4 @@ And the line number is weird.
 
 ![](https://github.com/RetroAsmDev/C64AsmGameJourney/blob/master/line/line1.png)
 
-Git: https://github.com/RetroAsmDev/C64AsmGameJourney/tree/master/line
+Git: https://github.com/RetroAsmDev/C64AsmGameJourney/blob/master/line/main.asm
