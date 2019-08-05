@@ -18,7 +18,7 @@ To make it easier we make the `SYS` command the part of the compiled binary file
 
 !byte $0C,$08,$0A,$00,$9E,$20,$32,$30,$36,$34,$00,$00,$00,$00,$00
 
-When the `prg` file is loaded, system handles it as a tokenized BASIC program, so the BASIC recognizes and interprets the `SYS` command, which tells it to launch the part written in assembler.
+When the `prg` file is loaded, system handles it as a tokenized BASIC program, so the BASIC recognizes and interprets the `SYS` command, which tells KERNAL system to launch the machine language program.
 
 More information is available here: https://bigcode.wordpress.com/2016/10/22/basic-loader-for-commodore-64-assembly-programs/
 
