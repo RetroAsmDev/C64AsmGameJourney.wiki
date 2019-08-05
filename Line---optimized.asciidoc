@@ -53,4 +53,4 @@ The result:
 
 https://github.com/RetroAsmDev/C64AsmGameJourney/blob/master/line_opt/line_opt.png
 
-*Git*: https://github.com/RetroAsmDev/C64AsmGameJourney/tree/master/line_opt
+Git: https://github.com/RetroAsmDev/C64AsmGameJourney/tree/master/line_opt
