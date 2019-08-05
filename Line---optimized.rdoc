@@ -2,9 +2,8 @@ This version fills the line with red color in optimized way. The code consumes l
 
 The program is optimized in a way:
 
-It pre-loads the color into X register and the line number into A register 
-
-And it compares the A register directly against the `$D012` address:
+(1) It pre-loads the color into X register and the line number into A register 
+(2) It compares the A register directly against the `$D012` address:
 
  ;compile to this filename
  !to "line_opt2.prg",cbm
