@@ -1,4 +1,4 @@
-This version fills the line with red color in optimized way. The code consumes less cycles, so the color is set to register before the electron beam reaches the left edge of the screen and in result the line is drawn nicely from the left to right as we wanted. 
+This version fills the line with red color in optimized way. The code consumes less cycles, so the color is set to register before the electron beam reaches the left edge of the visible part of the screen and in result the line is drawn nicely from the left to right as we wanted. 
 
 The program is optimized in a way:
 
