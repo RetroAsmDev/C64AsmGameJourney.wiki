@@ -6,28 +6,42 @@ It pre-loads the color into X register and the line number into A register
 
 And it compares the A register directly against the `$D012` address:
 
-`          sei     ; Disble CIA interrupt`
- 
-`GameLoop`  
-``          
+`;compile to this filename`
+`!to "line_opt2.prg",cbm`
+
+`RASTER_D012      = $D012`
+`EXTCOL_D020      = $D020 `
+
+`;this creates a basic start`
+`*=801`
+
+          `; 10 SYS 2064 `
+          `; Tokenized command 10 SYS 2064 (=10)`
+          `; SYS that tells the processor to execute the machine language subroutine at a specific address`
+          `!byte C,8,A,0,E,0,2,0,6,4,0,0,0,0,0`
+
+          `sei     ; Disble CIA interrupt          `
+          
+          `; Here the game logic has to be done during the VBLANK interval `
+`GameLoop  `
+          
           `jsr WaitFrame ; If the game logic is finished, go wait for next VBLANK`
           `jmp GameLoop          `
-``
+
 `WaitFrame `
           `lda #251 ; Pre-load line index 251`
           `ldx #2   ; Pre-load color`
 `Line251`
           `cmp RASTER_D012   `
           `bne Line251`
- ``         
+          
           `stx EXTCOL_D020`
-``         
-          `lda #252 ; Pre-load line index 252`
-          `ldx #14  ; Pre-load color (light blu = default color)`
-`Line252        `
-          `cmp RASTER_D012`
-          `bne Line252 `
-``          
+          
+          `ldx #14  ; Pre-load color (light blu = default colo`
+`Line251_2`
+          `cmp RASTER_D012   `
+          `beq Line251_2`
+          
           `stx EXTCOL_D020`
           `rts`
 
