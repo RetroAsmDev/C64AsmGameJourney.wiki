@@ -6,8 +6,8 @@ It pre-loads the color into X register and the line number into A register
 
 And it compares the A register directly against the `$D012` address:
 
-`          sei     ; Disble CIA interrupt `
-`GameLoop  `
+`          sei     ; Disble CIA interrupt 
+GameLoop  
           
           `jsr WaitFrame ; If the game logic is finished, go wait for next VBLANK`
           `jmp GameLoop          `
