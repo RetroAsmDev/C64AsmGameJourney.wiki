@@ -14,7 +14,9 @@ Note: There are 200 scan lines (the area filled with the dark blue) on the norma
 
 `SYS` is a BASIC V2 command that tells the KERNAL (Commodore  for the ROM-resident operating system) to execute the machine language subroutine at a specific address. When we want to run compiled assembly language program on the C64, we need to type the `SYS` BASIC V2 command followed by the starting location of the program in memory. 
 
-To make it easier we make the `SYS` command the part of the compiled binary file (`prg` extension). We include into file tokenized command `10 SYS 2064`, which we put there as a byte array, so the compiler ignores the data and makes them unchanged part of the compiled file: `!byte C,8,A,0,E,0,2,0,6,4,0,0,0,0,0`
+To make it easier we make the `SYS` command the part of the compiled binary file (`prg` extension). We include into file tokenized command `10 SYS 2064`, which we put there as a byte array, so the compiler ignores the data and makes them unchanged part of the compiled file: 
+
+!byte $0C,$08,$0A,$00,$9E,$20,$32,$30,$36,$34,$00,$00,$00,$00,$00
 
 When the `prg` file is loaded, system handles it as a tokenized BASIC program, so the BASIC recognizes and interprets the `SYS` command, which tells it to launch the part written in assembler.
 
