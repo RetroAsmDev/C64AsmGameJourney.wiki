@@ -6,7 +6,8 @@ It pre-loads the color into X register and the line number into A register
 
 And it compares the A register directly against the `$D012` address:
 
-`          sei     ; Disble CIA interrupt` 
+`          sei     ; Disble CIA interrupt`
+ 
 `GameLoop`  
 ``          
           `jsr WaitFrame ; If the game logic is finished, go wait for next VBLANK`
@@ -18,15 +19,15 @@ And it compares the A register directly against the `$D012` address:
 `Line251`
           `cmp RASTER_D012   `
           `bne Line251`
-          
+ ``         
           `stx EXTCOL_D020`
-          
+``         
           `lda #252 ; Pre-load line index 252`
           `ldx #14  ; Pre-load color (light blu = default color)`
 `Line252        `
           `cmp RASTER_D012`
           `bne Line252 `
-          
+``          
           `stx EXTCOL_D020`
           `rts`
 
