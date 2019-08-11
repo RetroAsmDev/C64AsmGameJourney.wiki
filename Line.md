@@ -16,7 +16,7 @@ Note: There are 200 scan lines (the area filled with the dark blue) on the norma
 
 To make it easier we make the `SYS` command the part of the compiled binary file (`prg` extension). We include into file tokenized command `10 SYS 2064`, which we put there as a byte array, so the compiler ignores the data and makes them unchanged part of the compiled file: 
 
-!byte $0C,$08,$0A,$00,$9E,$20,$32,$30,$36,$34,$00,$00,$00,$00,$00
+    !byte $0C,$08,$0A,$00,$9E,$20,$32,$30,$36,$34,$00,$00,$00,$00,$00
 
 When the `prg` file is loaded, system handles it as a tokenized BASIC program, so the BASIC recognizes and interprets the `SYS` command, which tells KERNAL system to launch the machine language program.
 
