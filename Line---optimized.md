@@ -3,16 +3,17 @@ This version fills the line with red color in optimized way. The code consumes l
 The program is optimized in a way:
 
 1. It pre-loads the color into X register and the line number into A register 
-1. It compares the A register directly against the $D012 address:
+1. It compares the A register directly against the $D012 address
 
- ;compile to this filename
- !to "line_opt2.prg"
+Code:
 
- RASTER_D012      = $D012
- EXTCOL_D020      = $D020 
+    !to "line_opt2.prg"
 
- ;this creates a basic start
- *=$0801
+    RASTER_D012      = $D012
+    EXTCOL_D020      = $D020 
+
+    ;this creates a basic start
+    *=$0801
 
           ; 10 SYS 2064 
           ; Tokenized command 10 SYS 2064 (=$810)
@@ -22,22 +23,22 @@ The program is optimized in a way:
           sei     ; Disble CIA interrupt          
           
           ; Here the game logic has to be done during the VBLANK interval 
- GameLoop  
+    GameLoop  
           
           jsr WaitFrame ; If the game logic is finished, go wait for next VBLANK
           jmp GameLoop          
 
- WaitFrame 
+    WaitFrame 
           lda #251 ; Pre-load line index 251
           ldx #2   ; Pre-load color
- Line251
+     Line251
           cmp RASTER_D012   
           bne Line251
           
           stx EXTCOL_D020
           
           ldx #14  ; Pre-load color (light blu = default colo
- Line251_2
+     Line251_2
           cmp RASTER_D012   
           beq Line251_2
           
